@@ -1,0 +1,38 @@
+Comando                                            Para qué sirve                                                                                                                                                                          
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   docker compose up                                  Crea e inicia los servicios en primer plano; muestra sus registros.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose up -d                               Crea e inicia los servicios en segundo plano.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose down                                Detiene y elimina los contenedores y la red del proyecto. Conserva los volúmenes.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose down -v                             También elimina los volúmenes y sus datos. Úsalo con cuidado.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose start                               Inicia contenedores ya creados que están detenidos.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose stop                                Detiene los contenedores, pero los conserva.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose restart                             Reinicia los servicios.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose ps                                  Muestra el estado de los servicios del proyecto.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose logs                                Muestra los registros de los servicios.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose logs -f                             Sigue mostrando registros nuevos en tiempo real; pulsa Ctrl+C para salir.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose logs -f odoo                        Sigue los registros solo del servicio odoo.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose exec odoo bash                      Abre una terminal dentro del contenedor odoo (si tiene bash).
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose exec db psql -U odoo -d postgres    Abre PostgreSQL dentro del contenedor db.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose pull                                Descarga las imágenes definidas en el YAML.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose build                               Construye las imágenes de los servicios que tengan build:.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose up -d --build                       Construye y luego inicia los servicios.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose config                              Muestra la configuración final que Compose interpreta.
+  ─────────────────────────────────────────────────  ───────────────────────────────────────────────────────────────────────────────────
+   docker compose top                                 Muestra los procesos que corren en los contenedores.
+ 

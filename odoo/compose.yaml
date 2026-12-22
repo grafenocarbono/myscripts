@@ -32,7 +32,7 @@
         - -c
         - |
           sed '/^[[:space:]]*admin_passwd[[:space:]]*=/d' /etc/odoo/odoo.conf > /tmp/odoo.conf
-          printf '\nadmin_passwd = %s\n' "$$MASTER_PASSWORD" >> /tmp/odoo.conf
+          printf '\ndb_password = %s\nadmin_passwd = %s\n' "$$PASSWORD" "$$MASTER_PASSWORD" >> /tmp/odoo.conf
           exec odoo --config=/tmp/odoo.conf
       volumes:
         - odoo-data:/var/lib/odoo
