@@ -1,0 +1,43 @@
+  services:
+    db:
+      image: postgres:15
+      restart: unless-stopped
+      environment:
+        POSTGRES_DB: postgres
+        POSTGRES_USER: odoo
+        POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+      volumes:
+        - db-data:/var/lib/postgresql/data
+      healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+        interval: 10s
+        timeout: 5s
+        retries: 5
+
+    odoo:
+      image: odoo:19.0
+      restart: unless-stopped
+      depends_on:
+        db:
+          condition: service_healthy
+      ports:
+        - "127.0.0.1:8069:8069"
+      environment:
+        HOST: db
+        USER: odoo
+        PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+        MASTER_PASSWORD: ${MASTER_PASSWORD:?Define MASTER_PASSWORD en .env}
+      command:
+        - /bin/sh
+        - -c
+        - |
+          sed '/^[[:space:]]*admin_passwd[[:space:]]*=/d' /etc/odoo/odoo.conf > /tmp/odoo.conf
+          printf '\nadmin_passwd = %s\n' "$$MASTER_PASSWORD" >> /tmp/odoo.conf
+          exec odoo --config=/tmp/odoo.conf
+      volumes:
+        - odoo-data:/var/lib/odoo
+        - ./odoo.conf:/etc/odoo/odoo.conf:ro
+
+  volumes:
+    db-data:
+    odoo-data:
